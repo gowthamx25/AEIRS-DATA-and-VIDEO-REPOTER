@@ -1,92 +1,189 @@
-# AEIRS – (Autonomous Enterprise Intelligence and Reporting System)
+# AEIRS – Autonomous Enterprise Intelligence & Reporting System
 
-Unified AI analysis platform for **Videos** and **Tabular Datasets**, built with **FastAPI + Groq + Pinecone** and a custom modern frontend.
+AEIRS is a unified AI-powered analysis platform designed to extract insights from videos, audio, images, and tabular datasets.
 
-🎥 **SnapSum** – upload video/audio , get transcript, summary, sentiment, key points, and chat with the Video.
-📊 **AEIDS** – upload CSV/Excel datasets, run automated EDA, anomaly & correlation analysis, visualize results, and chat with the analysis.
-🤖 **NEXUS AI Bot** – intelligent assistant embedded in the Dataset Analysis page and Image Analysis(RAG over your analysis results + vision OCR for image analysis).
----
+It combines LLM reasoning, automated analytics, and interactive visualization into a single modular system.
 
-## Features
+## 🚀 Core Modules
+## 🎥 SnapSum — Video & Audio Intelligence
 
-### 🎥 SnapSum – Video / Audio Analysis
-Available at [/video-analysis](http://localhost:8000/video-analysis).
+Analyze video/audio content with AI-driven understanding.
 
-Upload **MP4 / MOV / MP3 / WAV**.
-Backend sends content to Groq:
-  - Transcription
-  - Summary
-  - Sentiment (with visual bar and tags)
-  - Key points list
-Results are stored in **SQLite** and indexed in **Pinecone**.
-Ask free-form questions at:
-  - POST /interviews/{interview_id}/ask 
-Frontend chat shows a conversational **SnapSum bot** bound to that Video / Audio.
+### Capabilities
 
-### 📊 AEIDS – Dataset Analysis
-Available at [/dataset-analysis](http://localhost:8000/dataset-analysis).
+- Automatic transcription
+- Contextual summarization
+- Sentiment analysis with visual indicators
+- Key-point extraction
+- Conversational Q&A with the media content
 
-Upload CSV / Excel files.
-Backend AEIDS router under /dataset-analysis/api 
-  - POST /upload – upload dataset  
-  - GET /files – list uploaded datasets  
-  - POST /analyze/{file_id} – full analysis (stats, anomalies, correlations)  
-  - GET /analysis/{file_id} – retrieve analysis  
-  - GET /stats – platform summary  
-Frontend (frontend/new.html) supports:
-  - Dataset metadata view (columns, types, row counts)
-  - Interactive charts (distributions, anomalies, correlations)
-  - Insights feed & export to JSON / HTML report
-  - Persistent upload & analysis history (backed by SQLite in the integrated version)
+### Supported Formats
 
-### 🤖 NEXUS AI – Dataset Copilot
-Integrated on the Dataset Analysis page as a floating chat widget.
-Backend endpoint:
-  - POST /dataset-analysis/api/nexus/chat 
-Capabilities:
-  - **Text Q&A** over your dataset analysis.
-  - **RAG** over stored analysis results (AEIDS pipeline feeds results into nexus_core.store_analysis).
-  - Optional **vision/OCR** using Groq vision model via nexus_core.analyze_image(...).
+- MP4, MOV
+- MP3, WAV
 
-### 🧩 App Shell & Navigation
+## 📊 AEIDS — Automated Enterprise Intelligence for Datasets
 
-**Login page** served at / → login.html.
-**Welcome dashboard** at /welcome lets you choose:
-  - Video Analysis
-  - Dataset Analysis
-Each analysis module has its own rich, theme-aware UI:
-  - video_analysis.html for SnapSum
-  - frontend/new.html for AEIDS/NEXUS.
+AI-powered exploratory data analysis for structured data.
 
----
+### Features
 
-## Tech Stack
+- CSV / Excel upload
+- Automated EDA (statistics, correlations, anomalies)
+- Interactive visualizations
+- Insight extraction and export (JSON / HTML reports)
+- Persistent analysis history
 
-**Backend**
-  - FastAPI
-  - Uvicorn - ASGI server
-  - Groq – LLMs & vision (LLM + OCR)
-  - Pinecone, Faiss – vector DB for interview transcripts
-  - pandas, numpy – data analysis
-  - sqlite3 – local persistence for interviews and (optionally) dataset analyses
+## 🤖 NEXUS AI — Intelligent Data Copilot
 
-**Frontend**
-  - Plain HTML + CSS + vanilla JS
-  - Font Awesome icons
-  - Responsive layouts for desktop and tablet
-  - Custom dark / light theme with a sky-style toggle
----
+An embedded AI assistant that understands your analysis context.
 
-## Do This Befor Run
+### Capabilities
 
-GROQ API KEY INSIDE app.py --> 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
-PINECONE API KEY INSIDE app.py --> pcsk_32vRuT_EcaMAmX5NigWy1iQQX2PuJNQTVvBUuruPPCnmFviXb85UULqp2mrXEnesSpRJqF
-GROQ API KEY INSIDE nexus_ai.py --> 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
+- Natural language Q&A over dataset insights
+- RAG over stored analysis outputs
+- Optional OCR & image understanding via vision models
+- Context-aware reasoning inside the analysis workflow
 
-**GO to AEIRS Folder inside the project** --> cd AEIRS
-**Install Requirements** --> pip install -r requirements,txt (near app.py)
+## 🧠 System Architecture
+Frontend (HTML/CSS/JS)
 
-## Run:
-uvicorn app:app --reload  
-(or)  
-py ap.py
+        |
+        
+        v
+        
+FastAPI Backend (Modular Routers)
+
+        |
+        
+        ├── SnapSum Pipeline (Media Analysis)
+        
+        ├── AEIDS Pipeline (Dataset Analysis)
+        
+        ├── NEXUS AI (RAG + Reasoning)
+        
+        |
+        
+Vector DB (Pinecone / FAISS)
+
+        |
+        
+SQLite (Metadata & History)
+
+## 🛠 Tech Stack
+
+### Backend
+
+- FastAPI
+- Uvicorn
+- Groq LLMs (Text + Vision)
+- Pinecone / FAISS (Vector Search)
+- pandas, numpy
+- SQLite
+
+### Frontend
+
+- HTML, CSS, JavaScript
+- Font Awesome
+- Responsive UI
+- Dark / Light theme support
+
+## 📂 Project Structure
+AEIRS-DATA-and-VIDEO-REPORTER/
+
+│
+
+├── AEIRS/
+
+│   ├── analyser.py
+
+│   ├── detectors.py
+
+│   ├── pipeline.py
+
+│   ├── llm_explainer.py
+
+│   ├── models.py
+
+│   ├── auth.py
+
+│   └── app.py
+
+│
+
+├── frontend/
+
+│   ├── video_analysis.html
+
+│   ├── new.html
+
+│   └── login.html
+
+│
+
+├── uploads/
+
+├── requirements.txt
+
+└── README.md
+
+## ⚙️ Setup & Installation
+
+### 1️⃣ Clone Repository
+
+git clone https://github.com/gowthamx25/AEIRS-DATA-and-VIDEO-REPORTER.git
+
+cd AEIRS-DATA-and-VIDEO-REPORTER/AEIRS
+
+### 2️⃣ Install Dependencies
+pip install -r requirements.txt
+
+### 3️⃣ Configure Environment Variables
+
+Create a .env file or export variables:
+
+GROQ_API_KEY=your_key_here
+
+PINECONE_API_KEY=your_key_here
+
+### 4️⃣ Run Application
+uvicorn app:app --reload
+
+
+### Access:
+
+http://localhost:8000 → Login
+
+/video-analysis
+
+/dataset-analysis
+
+## 📌 Use Cases
+
+- Enterprise video audits
+- Interview & meeting analysis
+- Automated business intelligence
+- Dataset exploration for analysts
+- AI-assisted reporting workflows
+
+## 🔒 Security Notice
+
+API keys must never be committed to source code or documentation.
+
+Always use environment variables or secret managers.
+
+## 📈 Future Enhancements
+
+- Role-based authentication
+- Cloud deployment (Docker + AWS/GCP)
+- Multi-user project spaces
+- Streaming video analysis
+- Model switching support
+
+## 👤 Author
+
+Gowtham S
+
+AI & Data Science | MLOps & Intelligent Systems
+
+GitHub: https://github.com/gowthamx25
